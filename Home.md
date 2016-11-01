@@ -9,4 +9,6 @@ I test this package before every release using pyenv virtual environments (pyenv
 
 To run tests, create a new virtualenv with the python version you want to run, cd into the fyrd directory and install with `pip install .` followed by `pip install pytest`, then run `python tests/run_tests.py`.
 
+Note: your `~/.fyrd` file needs to be properly configured in order to run any remote tests. In particular make sure the `partition` or `queue` parameter is properly set in the default profile.
+
 The github repo is also linked to a Tavis CI build system that runs local tests in all of the same above virtualenvs on every commit. I additionally use Codacy to check code quality.
