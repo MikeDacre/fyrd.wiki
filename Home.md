@@ -12,3 +12,13 @@ To run tests, create a new virtualenv with the python version you want to run, c
 Note: your `~/.fyrd/profiles.txt` file needs to be properly configured in order to run any remote tests. In particular make sure the `partition` or `queue` parameter is properly set in the default profile.
 
 The github repo is also linked to a Tavis CI build system that runs local tests in all of the same above virtualenvs on every commit.
+
+FAQ
+===
+
+Why don't you call the torque or slurm libraries directly?
+----------------------------------------------------------
+
+When I first wrote this package, I used [pyslurm](https://github.com/PySlurm/pyslurm) as the backend. Pyslurm is a great package, and I highly recommend it. However, one of the central goals of *fyrd* is to work as quickly as possible on as many systems as possible. As time goes by, libraries change, potentially changing the API. I intentionally chose machine readable outputs from both torque and slurm that have been stable for many years and are unlikely to ever change.
+
+It is possible that the keywords I use for queue parsing will change, but that will necessitate the implementation of a translation dictionary only, with no complex library changes.
